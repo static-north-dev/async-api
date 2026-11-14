@@ -8,7 +8,7 @@ namespace StaticNorth.AsyncApi.Client.Tests.Acquisition;
 
 public sealed class SpecificationFetcherTests
 {
-    private const string ValidDocument = """{"asyncapi":"3.1.0","info":{"title":"Orders","version":"1"}}""";
+    private const string ValidDocument = """{"asyncapi":"3.1.0","info":{"title":"Orders","version":"1"},"operations":{"orders":{"$ref":"#/components/operations/orders"}}}""";
     private static readonly Uri Source = new("https://contracts.example.test/orders?token=secret");
 
     [Test]
@@ -40,6 +40,9 @@ public sealed class SpecificationFetcherTests
                 .That(document.Info.Title)
                 .IsEqualTo("Orders");
             await Assert
+                .That(document.Operations!["orders"].Reference)
+                .IsEqualTo("#/components/operations/orders");
+            await Assert
                 .That(async () =>
                 {
                     await SpecificationFetcher.ReadOfflineAsync(path, new string('0', 64));
@@ -57,6 +60,7 @@ public sealed class SpecificationFetcherTests
     [Arguments(302, "secret")]
     [Arguments(200, "{secret")]
     [Arguments(200, """{"asyncapi":"3.1.0","info":{"title":"Orders","version":"1"},"operations":{"bad":{"action":"secret"}}}""")]
+    [Arguments(200, """{"asyncapi":"3.1.0","info":{"title":"Orders","version":"1"},"operations":{"bad":{}}}""")]
     public async Task FailedRefreshPreservesThePreviousFileAndRedactsSensitiveDetails(int status, string response)
     {
         var directory = Directory.CreateTempSubdirectory();

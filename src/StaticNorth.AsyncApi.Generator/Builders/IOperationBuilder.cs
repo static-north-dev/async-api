@@ -43,9 +43,22 @@ public interface IOperationBuilder
     /// <returns>This builder.</returns>
     IOperationBuilder Bindings(JsonObject bindings);
 
+    /// <summary>Sets protocol bindings from a C# value.</summary>
+    /// <typeparam name="TBindings">The type of the bindings.</typeparam>
+    /// <param name="bindings">The value to serialize as an object keyed by protocol name.</param>
+    /// <returns>This builder.</returns>
+    IOperationBuilder Bindings<TBindings>(TBindings bindings);
+
     /// <summary>Adds or replaces a specification extension on the operation.</summary>
     /// <param name="name">The extension name, starting with <c>x-</c>.</param>
     /// <param name="value">The JSON value to copy, or <see langword="null"/> to write JSON null.</param>
     /// <returns>This builder.</returns>
     IOperationBuilder WithExtension(string name, JsonNode? value);
+
+    /// <summary>Adds or replaces a specification extension using a C# value.</summary>
+    /// <typeparam name="TValue">The type of the extension value.</typeparam>
+    /// <param name="name">The extension name, starting with <c>x-</c>.</param>
+    /// <param name="value">The value to serialize, or <see langword="null"/> to write JSON null.</param>
+    /// <returns>This builder.</returns>
+    IOperationBuilder WithExtension<TValue>(string name, TValue value);
 }

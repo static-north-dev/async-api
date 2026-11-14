@@ -39,11 +39,9 @@ internal static class PayloadSchemaExporter
         });
     }
 
-    public static void ValidateSchema(JsonNode schema)
+    public static void ValidateSchema(JsonElement schema)
     {
-        ArgumentNullException.ThrowIfNull(schema);
-
-        if (schema.GetValueKind() is not (JsonValueKind.Object or JsonValueKind.True or JsonValueKind.False))
+        if (schema.ValueKind is not (JsonValueKind.Object or JsonValueKind.True or JsonValueKind.False))
         {
             throw new ArgumentException("An AsyncAPI schema must be a JSON object or boolean.", nameof(schema));
         }

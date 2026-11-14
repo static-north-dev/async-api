@@ -24,6 +24,8 @@ dotnet run --no-build --project samples/Producer -- export > /tmp/orders.asyncap
 
 In your application, reference `StaticNorth.AsyncApi.Generator` and implement a marked definition class for each message, channel, or operation. The [Orders sample](samples/Producer/OrderCreatedDefinition.cs) declares an `OrderCreated` message, links it to a channel, and declares a `send` operation. `AsyncApiDefinitions.Register(builder)` registers the discovered definitions. Call `Build()` to execute their `Configure` methods and `AsyncApiJson.Write(document)` to export UTF-8 JSON. Use explicit factory registration for definitions that need injected services.
 
+The builder creates a typed AsyncAPI document. For example, `document.Channels?["orders"].Address` reads a channel address directly. `AsyncApiJson.Read` returns the same model for imported contracts.
+
 The builder infers payload schemas from `System.Text.Json` metadata. Use `PayloadSchema` when the wire format depends on custom serialization. The [standards matrix](docs/standards-coverage.md) tracks the tested surface and its limits.
 
 ## Generate client contracts

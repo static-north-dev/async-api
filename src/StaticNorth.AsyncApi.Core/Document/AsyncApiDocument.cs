@@ -1,40 +1,33 @@
-using System.Text.Json;
+using System.Collections.Immutable;
+using System.Text.Json.Serialization;
 
 namespace StaticNorth.AsyncApi.Core;
 
-/// <summary>Represents an AsyncAPI document with typed metadata and access to its original JSON structure.</summary>
-public sealed class AsyncApiDocument
+/// <summary>Represents an AsyncAPI document and its typed definitions.</summary>
+public sealed record AsyncApiDocument : AsyncApiObject
 {
-    internal AsyncApiDocument(string specificationVersion, AsyncApiInfo info, JsonElement root)
-    {
-        SpecificationVersion = specificationVersion;
-        Info = info;
-        Root = root;
-    }
-
     /// <summary>Gets the version of the AsyncAPI specification used by this document.</summary>
-    public string SpecificationVersion { get; }
+    [JsonPropertyName("asyncapi")]
+    public string SpecificationVersion { get; init; } = AsyncApiJson.SupportedVersion;
 
-    /// <summary>Gets the title and version of the API described by the document.</summary>
-    public AsyncApiInfo Info { get; }
+    /// <summary>Gets the unique identifier of the described application.</summary>
+    public string? Id { get; init; }
 
-    /// <summary>Gets the complete JSON object, including fields without typed accessors.</summary>
-    public JsonElement Root { get; }
+    /// <summary>Gets the metadata for the described application.</summary>
+    public required AsyncApiInfo Info { get; init; }
 
-    /// <summary>Gets the server definitions, or <see langword="null"/> if the section is absent.</summary>
-    public JsonElement? Servers => GetSection("servers");
+    /// <summary>Gets the default media type used by messages.</summary>
+    public string? DefaultContentType { get; init; }
 
-    /// <summary>Gets the channel definitions, or <see langword="null"/> if the section is absent.</summary>
-    public JsonElement? Channels => GetSection("channels");
+    /// <summary>Gets the servers and references by ID, if declared.</summary>
+    public ImmutableDictionary<string, AsyncApiServer>? Servers { get; init; }
 
-    /// <summary>Gets the operation definitions, or <see langword="null"/> if the section is absent.</summary>
-    public JsonElement? Operations => GetSection("operations");
+    /// <summary>Gets the channels and references by ID, if declared.</summary>
+    public ImmutableDictionary<string, AsyncApiChannel>? Channels { get; init; }
 
-    /// <summary>Gets the reusable components, or <see langword="null"/> if the section is absent.</summary>
-    public JsonElement? Components => GetSection("components");
+    /// <summary>Gets the operations and references by ID, if declared.</summary>
+    public ImmutableDictionary<string, AsyncApiOperation>? Operations { get; init; }
 
-    private JsonElement? GetSection(string name)
-    {
-        return Root.TryGetProperty(name, out var section) ? section : null;
-    }
+    /// <summary>Gets the reusable component definitions, if declared.</summary>
+    public AsyncApiComponents? Components { get; init; }
 }

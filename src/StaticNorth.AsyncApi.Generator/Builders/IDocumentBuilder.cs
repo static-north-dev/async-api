@@ -39,11 +39,25 @@ public interface IDocumentBuilder
     /// <returns>This builder.</returns>
     IDocumentBuilder SecurityScheme(string id, JsonObject scheme);
 
+    /// <summary>Adds a reusable security scheme from a C# value.</summary>
+    /// <typeparam name="TScheme">The type of the security scheme.</typeparam>
+    /// <param name="id">The component ID of the security scheme.</param>
+    /// <param name="scheme">The scheme to serialize as an AsyncAPI Security Scheme Object.</param>
+    /// <returns>This builder.</returns>
+    IDocumentBuilder SecurityScheme<TScheme>(string id, TScheme scheme);
+
     /// <summary>Adds a reusable schema.</summary>
     /// <param name="id">The component ID of the schema.</param>
     /// <param name="schema">The JSON schema object or boolean schema to copy.</param>
     /// <returns>This builder.</returns>
     IDocumentBuilder Schema(string id, JsonNode schema);
+
+    /// <summary>Adds an authored schema from a C# value.</summary>
+    /// <typeparam name="TSchema">The type of the schema.</typeparam>
+    /// <param name="id">The component ID of the schema.</param>
+    /// <param name="schema">A value that serializes to a JSON Schema object or boolean.</param>
+    /// <returns>This builder.</returns>
+    IDocumentBuilder Schema<TSchema>(string id, TSchema schema);
 
     /// <summary>Adds a reusable operation trait.</summary>
     /// <param name="id">The component ID of the trait.</param>
@@ -51,9 +65,23 @@ public interface IDocumentBuilder
     /// <returns>This builder.</returns>
     IDocumentBuilder OperationTrait(string id, JsonObject trait);
 
+    /// <summary>Adds a reusable operation trait from a C# value.</summary>
+    /// <typeparam name="TTrait">The type of the operation trait.</typeparam>
+    /// <param name="id">The component ID of the trait.</param>
+    /// <param name="trait">The trait to serialize as an AsyncAPI Operation Trait Object.</param>
+    /// <returns>This builder.</returns>
+    IDocumentBuilder OperationTrait<TTrait>(string id, TTrait trait);
+
     /// <summary>Adds or replaces a specification extension on the document.</summary>
     /// <param name="name">The extension name, starting with <c>x-</c>.</param>
     /// <param name="value">The JSON value to copy, or <see langword="null"/> to write JSON null.</param>
     /// <returns>This builder.</returns>
     IDocumentBuilder WithExtension(string name, JsonNode? value);
+
+    /// <summary>Adds or replaces a specification extension using a C# value.</summary>
+    /// <typeparam name="TValue">The type of the extension value.</typeparam>
+    /// <param name="name">The extension name, starting with <c>x-</c>.</param>
+    /// <param name="value">The value to serialize, or <see langword="null"/> to write JSON null.</param>
+    /// <returns>This builder.</returns>
+    IDocumentBuilder WithExtension<TValue>(string name, TValue value);
 }

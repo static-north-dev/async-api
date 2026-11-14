@@ -6,5 +6,6 @@
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="StaticNorth.AsyncApi.Client" />
+    <InternalsVisibleTo Include="StaticNorth.AsyncApi.Generator" />
   </ItemGroup>
 </Project>

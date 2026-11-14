@@ -38,7 +38,13 @@ public interface IMessageBuilder<TMessage>
     /// <returns>This builder.</returns>
     IMessageBuilder<TMessage> Headers(JsonObject schema);
 
-    /// <summary>Declares where to find the correlation ID in a message.</summary>
+    /// <summary>Sets an authored header schema from a C# value.</summary>
+    /// <typeparam name="TSchema">The type of the header schema.</typeparam>
+    /// <param name="schema">The value to serialize as a JSON Schema object.</param>
+    /// <returns>This builder.</returns>
+    IMessageBuilder<TMessage> Headers<TSchema>(TSchema schema);
+
+    /// <summary>Declares the correlation ID using a full runtime expression, for example to address a nested property.</summary>
     /// <param name="location">An AsyncAPI runtime expression starting with <c>$message.header#/</c> or <c>$message.payload#/</c>.</param>
     /// <param name="description">An optional description of the correlation ID.</param>
     /// <returns>This builder.</returns>
@@ -50,19 +56,46 @@ public interface IMessageBuilder<TMessage>
     /// <returns>This builder.</returns>
     IMessageBuilder<TMessage> Example(TMessage payload, JsonObject? headers = null);
 
+    /// <summary>Adds a message example with headers serialized using the configured JSON serializer.</summary>
+    /// <typeparam name="THeaders">The header values type, such as a C# record or dictionary.</typeparam>
+    /// <param name="payload">The example payload.</param>
+    /// <param name="headers">The example header values. A null value omits the headers.</param>
+    /// <returns>This builder.</returns>
+    /// <exception cref="ArgumentException">The supplied headers do not serialize to a JSON object.</exception>
+    IMessageBuilder<TMessage> Example<THeaders>(TMessage payload, THeaders headers);
+
     /// <summary>Sets an explicit payload schema in place of schema inference.</summary>
     /// <param name="schema">The JSON schema object or boolean schema to copy.</param>
     /// <returns>This builder.</returns>
     IMessageBuilder<TMessage> PayloadSchema(JsonNode schema);
+
+    /// <summary>Sets an authored payload schema from a C# value.</summary>
+    /// <typeparam name="TSchema">The type of the schema.</typeparam>
+    /// <param name="schema">A value that serializes to a JSON Schema object or boolean.</param>
+    /// <returns>This builder.</returns>
+    IMessageBuilder<TMessage> PayloadSchema<TSchema>(TSchema schema);
 
     /// <summary>Sets the protocol bindings for the message.</summary>
     /// <param name="bindings">An object keyed by protocol name. The builder copies it.</param>
     /// <returns>This builder.</returns>
     IMessageBuilder<TMessage> Bindings(JsonObject bindings);
 
+    /// <summary>Sets protocol bindings from a C# value.</summary>
+    /// <typeparam name="TBindings">The type of the bindings.</typeparam>
+    /// <param name="bindings">The value to serialize as an object keyed by protocol name.</param>
+    /// <returns>This builder.</returns>
+    IMessageBuilder<TMessage> Bindings<TBindings>(TBindings bindings);
+
     /// <summary>Adds or replaces a specification extension on the message.</summary>
     /// <param name="name">The extension name, starting with <c>x-</c>.</param>
     /// <param name="value">The JSON value to copy, or <see langword="null"/> to write JSON null.</param>
     /// <returns>This builder.</returns>
     IMessageBuilder<TMessage> WithExtension(string name, JsonNode? value);
+
+    /// <summary>Adds or replaces a specification extension using a C# value.</summary>
+    /// <typeparam name="TValue">The type of the extension value.</typeparam>
+    /// <param name="name">The extension name, starting with <c>x-</c>.</param>
+    /// <param name="value">The value to serialize, or <see langword="null"/> to write JSON null.</param>
+    /// <returns>This builder.</returns>
+    IMessageBuilder<TMessage> WithExtension<TValue>(string name, TValue value);
 }

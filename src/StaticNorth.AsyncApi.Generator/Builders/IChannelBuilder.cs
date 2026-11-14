@@ -37,14 +37,34 @@ public interface IChannelBuilder
     /// <returns>This builder.</returns>
     IChannelBuilder Parameter(string name, JsonObject parameter);
 
+    /// <summary>Declares a channel address parameter from a C# value.</summary>
+    /// <typeparam name="TParameter">The type of the parameter.</typeparam>
+    /// <param name="name">The parameter name inside the braces in the address.</param>
+    /// <param name="parameter">The parameter to serialize as an AsyncAPI Parameter Object.</param>
+    /// <returns>This builder.</returns>
+    IChannelBuilder Parameter<TParameter>(string name, TParameter parameter);
+
     /// <summary>Sets the protocol bindings for the channel.</summary>
     /// <param name="bindings">An object keyed by protocol name. The builder copies it.</param>
     /// <returns>This builder.</returns>
     IChannelBuilder Bindings(JsonObject bindings);
+
+    /// <summary>Sets protocol bindings from a C# value.</summary>
+    /// <typeparam name="TBindings">The type of the bindings.</typeparam>
+    /// <param name="bindings">The value to serialize as an object keyed by protocol name.</param>
+    /// <returns>This builder.</returns>
+    IChannelBuilder Bindings<TBindings>(TBindings bindings);
 
     /// <summary>Adds or replaces a specification extension on the channel.</summary>
     /// <param name="name">The extension name, starting with <c>x-</c>.</param>
     /// <param name="value">The JSON value to copy, or <see langword="null"/> to write JSON null.</param>
     /// <returns>This builder.</returns>
     IChannelBuilder WithExtension(string name, JsonNode? value);
+
+    /// <summary>Adds or replaces a specification extension using a C# value.</summary>
+    /// <typeparam name="TValue">The type of the extension value.</typeparam>
+    /// <param name="name">The extension name, starting with <c>x-</c>.</param>
+    /// <param name="value">The value to serialize, or <see langword="null"/> to write JSON null.</param>
+    /// <returns>This builder.</returns>
+    IChannelBuilder WithExtension<TValue>(string name, TValue value);
 }

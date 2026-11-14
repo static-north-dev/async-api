@@ -200,14 +200,9 @@ public sealed class SpecificationFetcher : IDisposable
 
             if (document.Operations is { } operations)
             {
-                foreach (var operation in operations.EnumerateObject())
+                foreach (var operation in operations.Values)
                 {
-                    var value = operation.Value;
-
-                    if (value.ValueKind != JsonValueKind.Object ||
-                        (!value.TryGetProperty("$ref", out _) &&
-                         (!value.TryGetProperty("action", out var action) || action.ValueKind != JsonValueKind.String ||
-                          action.GetString() is not ("send" or "receive"))))
+                    if (operation is null || (operation.Reference is null && operation.Action is null))
                     {
                         throw new JsonException();
                     }
